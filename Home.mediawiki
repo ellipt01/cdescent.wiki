@@ -1,0 +1,11 @@
+Algorism.
+
+Consider the following linear regression problem:
+
+<math>
+{\bf y}={\bf X}{\bf \beta}
+</math>
+
+where <math>{\bf y}</math> is a vector of the observations,
+<math>{\bf X}</math> is a matrix and its column vectors are predictors and
+<math>{\bf \beta}</math> is the vector of unknown coefficients for the predictors that we seek to estimate.
