@@ -13,7 +13,8 @@ eq.(1):
 </math>
 
 where <math>{\bf y}</math> is a vector of the observations,
-<math>{\bf X}</math> is a matrix and its column vectors are predictors and
+<math>{\bf X}=({\bf x}_1^T,\cdots,{\bf x}_n^T)</math> is a matrix and its column vector
+<math>{\bf x}_j</math> is a predictor and
 <math>{\bf \beta}</math> is the vector of unknown coefficients for the predictors that we seek to estimate.
 
 Now, consider the following regularized problem of eq.(1):
@@ -78,3 +79,5 @@ can be obtained as:
 \frac{\lambda_1}{{\bf z}_j^T{\bf z}_j}
 \right)
 </math>
+
+where <math>S</math> is the soft thresholdings function. 
