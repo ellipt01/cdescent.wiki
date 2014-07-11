@@ -1,11 +1,88 @@
 Algorism.
 
-Consider the following linear regression problem:
+Consider the following Lasso problem:
+
+eq.(1):
 
 <math>
-{\bf y}={\bf X}{\bf \beta}
+{\bf \beta}=\text{argmin}\quad ({\bf y}-{\bf X}{\bf \beta}),
+</math>
+
+<math>
+\text{subject to}\qquad \sum_j|\beta_j|\leq t
 </math>
 
 where <math>{\bf y}</math> is a vector of the observations,
 <math>{\bf X}</math> is a matrix and its column vectors are predictors and
 <math>{\bf \beta}</math> is the vector of unknown coefficients for the predictors that we seek to estimate.
+
+Now, consider the following regularized problem of eq.(1):
+
+eq.(2):
+
+<math>
+{\bf \beta}=\text{argmin}\quad ({\bf b}-{\bf Z}{\bf \beta}),
+</math>
+
+<math>
+\text{subject to}\qquad \sum_j|\beta_j|\leq t
+</math>
+
+where
+
+<math>{\bf b}=\begin{pmatrix}
+{\bf y}\\
+{\bf 0}
+\end{pmatrix},\qquad
+{\bf Z}=\begin{pmatrix}
+{\bf X}\\
+\sqrt{\lambda_2}{\bf D},
+\end{pmatrix}
+</math>
+
+and <math>{\bf D}</math> is an arbitrary linear operator.
+When <math>{\bf D}={\bf E}</math>, eq.(2) becomes elastic net problem.
+
+The solution of eq.(2) is minimize the following cost function:
+
+eq.(3):
+
+<math>
+L({\bf \beta};\lambda_1, \lambda_2)=\frac{1}{2}|| {\bf b}-{\bf Z}{\bf \beta}||\,^2+\lambda_1\sum_j|\beta_j|
+</math>
+
+The gradient of eq.(3) can be obtained as
+
+eq.(4):
+
+<math>
+\frac{\partial L}{\partial \beta_j}={\bf z}_j^T({\bf b}-{\bf Z}{\bf \beta})+\lambda_1\text{sign}(\beta_j)
+</math>
+
+So, the solution of
+
+<math>
+\frac{\partial L}{\partial \beta_j}=0
+</math>
+
+can be obtained as:
+
+<math>
+\hat{\beta}_j
+=S\left(
+\frac{
+{\bf z}_j^T({\bf b}-{\bf Z}{\bf \beta}+{\bf z}_j\beta_j)
+}{
+{\bf z}_j^T{\bf z}_j
+},\quad
+\frac{\lambda_1}{{\bf z}_j^T{\bf z}_j}
+\right)
+</math>
+
+<math>
+=S\left(
+\frac{{\bf c}_j-{\bf x}_j^T({\bf \mu}+{\bf nu})}
+{{\bf x}_j^T{\bf x}_j+\lambda_2{\bf d}_j^T{\bf d}_j}+\beta_j,\quad
+\frac{\lambda_1}{{\bf x}_j^T{\bf x}_j+\lambda_2{\bf d}_j^T{\bf d}_j}
+\right)
+</math>
