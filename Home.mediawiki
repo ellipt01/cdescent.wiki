@@ -71,18 +71,10 @@ can be obtained as:
 \hat{\beta}_j
 =S\left(
 \frac{
-{\bf z}_j^T({\bf b}-{\bf Z}{\bf \beta}+{\bf z}_j\beta_j)
+{\bf z}_j^T({\bf b}-{\bf Z}{\bf \beta})
 }{
 {\bf z}_j^T{\bf z}_j
-},\quad
+}+\beta_j,\quad
 \frac{\lambda_1}{{\bf z}_j^T{\bf z}_j}
-\right)
-</math>
-
-<math>
-=S\left(
-\frac{{\bf c}_j-{\bf x}_j^T({\bf \mu}+{\bf nu})}
-{{\bf x}_j^T{\bf x}_j+\lambda_2{\bf d}_j^T{\bf d}_j}+\beta_j,\quad
-\frac{\lambda_1}{{\bf x}_j^T{\bf x}_j+\lambda_2{\bf d}_j^T{\bf d}_j}
 \right)
 </math>
