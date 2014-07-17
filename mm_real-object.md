@@ -13,7 +13,9 @@ struct s_mm_real {
 	int		*p;	// p[0] = 0, p[j+1] = num of nonzeros in X(1:j,:): size = n + 1
 	double	*data;	// nonzero matrix elements: size = nz
 }
-</code></pre>For example, consider the following 3x3 MatrixMarket format sparse matrix:
+</code></pre>This object supports real symmetric / general(unsymmetric) sparse, and real general dense matrix.
+<br><br>
+For example, consider the following 3x3 MatrixMarket format sparse matrix:
 <pre><code>%%MatrixMarket matrix coordinate real general
 3 3 4
 1 1 1.
@@ -41,7 +43,7 @@ However, in the case of dense matrix, *i and *p are not used.
 0.
 0.
 4.</code></pre>
-<pre><code>typecode="MCRG"
+<pre><code>typecode="MARG"
 m = 3, n = 3, nz = 9
 i = NULL, p = NULL
 data = {1., 0., 0., 0., 2., 3., 0., 0., 4.}
