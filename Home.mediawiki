@@ -42,7 +42,7 @@ where
 </math>
 
 and <math>{\bf D}</math> is an arbitrary linear operator.
-When <math>{\bf D}={\bf E}</math>, eq.(2) becomes elastic net problem.
+When <math>{\bf D}={\bf 0}</math>, eq.(2) becomes lasso, and when <math>{\bf D}={\bf E}</math> elastic net problem.
 
 The solution of eq.(2) is minimize the following cost function:
 
@@ -66,7 +66,7 @@ So, the solution of
 \frac{\partial L}{\partial \beta_j}=0
 </math>
 
-can be obtained as:
+has the form of
 
 <math>
 \hat{\beta}_j
@@ -80,4 +80,27 @@ can be obtained as:
 \right)
 </math>
 
-where <math>S</math> is the soft thresholdings function. 
+where <math>S</math> is the soft thresholdings operator:
+
+<math>
+S(z,\gamma)=\begin{cases}
+z-\gamma & \text{if } z> 0 \text{ and } \gamma < |z|\\
+z+\gamma & \text{if } z< 0 \text{ and } \gamma < |z|\\
+0 & \text{if } \gamma \geq |z|
+\end{cases}
+</math>
+
+So, the regression coefficient <math>{\bf \beta}^{old}</math> is updated by following:
+
+eq.(5):
+
+<math>
+\beta_j^{new}=\beta_j^{old}+S\left(
+\frac{
+{\bf z}_j^T({\bf b}-{\bf Z}{\bf \beta}^{old})
+}{
+{\bf z}_j^T{\bf z}_j
+},\quad
+\frac{\lambda_1}{{\bf z}_j^T{\bf z}_j}-\beta_j^{old}
+\right)
+</math>
