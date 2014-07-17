@@ -8,7 +8,7 @@ where
 
 This model is stored in <code>linregmodel</code> object.
 
-** src/linregmodel.h **
+** include/linregmodel.h **
 <pre><code>typedef struct s_linregmodel	linregmodel;
 
 struct s_linregmodel {
