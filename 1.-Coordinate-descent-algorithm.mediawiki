@@ -42,7 +42,7 @@ where
 \end{pmatrix}
 </math>
 
-and <math>{\bf D}=({\bf d}_1^T,\cdots,{\bf d}_n^T)</math> is an arbitrary linear operator.
+and <math>{\bf D}=({\bf d}_1^T,\cdots,{\bf d}_n^T)</math> is a general linear operator for regularization.
 When <math>{\bf D}={\bf 0}</math>, eq.(2) becomes lasso, and when <math>{\bf D}={\bf E}</math>, elastic net problem.
 
 The solution of eq.(2) minimizes the following cost function:
