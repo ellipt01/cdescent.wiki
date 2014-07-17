@@ -9,7 +9,7 @@ struct s_mm_real {
 	int		n;	// num of columns
 	int		nz;	// num of nonzero matrix elements
 
-	int		*i;	// row index of each entries: size = nz
+	int		*i;	// row index of each  nonzero elements: size = nz
 	int		*p;	// p[0] = 0, p[j+1] = num of nonzeros in X(1:j,:): size = n + 1
 	double	*data;	// nonzero matrix elements: size = nz
 }
