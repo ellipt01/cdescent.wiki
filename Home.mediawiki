@@ -14,7 +14,7 @@ eq.(1):
 
 where <math>{\bf y}</math> is a vector of the observations,
 <math>{\bf X}=({\bf x}_1^T,\cdots,{\bf x}_n^T)</math> is a matrix and its column vector
-<math>{\bf x}_j</math> is a predictor and
+<math>{\bf x}_j^T</math> is a predictor, and
 <math>{\bf \beta}</math> is the vector of unknown coefficients for the predictors that we seek to estimate.
 
 Now, consider the following regularized problem of eq.(1):
@@ -31,7 +31,8 @@ eq.(2):
 
 where
 
-<math>{\bf b}=\begin{pmatrix}
+<math>
+{\bf b}=\begin{pmatrix}
 {\bf y}\\
 {\bf 0}
 \end{pmatrix},\qquad
@@ -41,8 +42,8 @@ where
 \end{pmatrix}
 </math>
 
-and <math>{\bf D}</math> is an arbitrary linear operator.
-When <math>{\bf D}={\bf 0}</math>, eq.(2) becomes lasso, and when <math>{\bf D}={\bf E}</math> elastic net problem.
+and <math>{\bf D}=({\bf d}_1^T,\cdots,{\bf d}_n^T)</math> is an arbitrary linear operator.
+When <math>{\bf D}={\bf 0}</math>, eq.(2) becomes lasso, and when <math>{\bf D}={\bf E}</math>, elastic net problem.
 
 The solution of eq.(2) is minimize the following cost function:
 
@@ -74,13 +75,21 @@ has the form of
 \frac{
 {\bf z}_j^T({\bf b}-{\bf Z}{\bf \beta})
 }{
-{\bf z}_j^T{\bf z}_j
+\zeta_j^2
 }+\beta_j,\quad
-\frac{\lambda_1}{{\bf z}_j^T{\bf z}_j}
+\frac{
+\lambda_1
+}{
+\zeta_j^2
+}
 \right)
 </math>
 
-where <math>S</math> is the soft thresholdings operator:
+where
+
+<math>\zeta_j^2={\bf z}_j^T{\bf z}_j={\bf x}_j^T{\bf x}_j+\lambda_2{\bf d}_j^T{\bf d}_j</math>
+
+and <math>S</math> is the soft thresholdings operator:
 
 <math>
 S(z,\gamma)=\begin{cases}
@@ -99,8 +108,70 @@ eq.(5):
 \frac{
 {\bf z}_j^T({\bf b}-{\bf Z}{\bf \beta}^{old})
 }{
-{\bf z}_j^T{\bf z}_j
+\zeta_j^2
 },\quad
-\frac{\lambda_1}{{\bf z}_j^T{\bf z}_j}-\beta_j^{old}
+\frac{
+\lambda_1
+}{
+\zeta_j^2
+}-\beta_j^{old}
 \right)
 </math>
+
+Now introduce the following notations:
+
+<math>{\bf c}={\bf X}^T{\bf y}(={\bf Z}^T{\bf b})</math>,
+<math>{\bf \mu}={\bf X}{\bf \beta}</math>
+and
+<math>{\bf \nu}={\bf D}{\bf \beta}</math>,
+
+where <math>{\bf c}</math> is the constant vector of correlation between
+<math>{\bf y}</math> and <math>{\bf X}</math>,
+and
+
+<math>
+\begin{pmatrix}
+{\bf \mu}\\
+\sqrt{\lambda_2}{\bf \nu}
+\end{pmatrix}
+</math>
+
+is the estimator of <math>{\bf b}</math>.
+Using the above notations, eq.(5) can be rewritten as
+
+eq.(6):
+
+<math>
+\beta_j^{new}=\beta_j^{old}+\eta_j
+</math>
+
+<math>
+\eta_j=S\left(
+\frac{
+c_j-{\bf x}_j^T{\bf \mu}^{old}-\lambda_2{\bf x}_j{\bf \nu}^{old}
+}{
+\zeta^2
+},\quad
+\frac{
+\lambda_1
+}{
+\zeta^2
+}-\beta_j^{old}
+\right)
+</math>
+
+After <math>{\bf \beta}</math> is updated by eq. (6),
+<math>{\bf \mu}</math> and <math>{\bf \nu}</math> are also updated as
+
+eq.(7):
+
+<math>
+{\bf \mu}^{new}={\bf \mu}^{old}+{\bf x}_j^T\eta_j,
+</math>
+
+<math>
+{\bf \nu}^{new}={\bf \nu}^{old}+{\bf d}_j^T\eta_j
+</math>
+
+Cyclic coordinate descent algorithm of L1 regularized problem applies eqs. (6) and (7) for all
+index <math>j=(1,2,\cdots,n)</math> and repeat this cycle until converged. 
