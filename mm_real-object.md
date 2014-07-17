@@ -10,7 +10,7 @@ struct s_mm_real {
 	int		nz;	// num of nonzero matrix elements
 
 	int		*i;	// row index of each  nonzero elements: size = nz
-	int		*p;	// p[0] = 0, p[j+1] = num of nonzeros in X(1:j,:): size = n + 1
+	int		*p;	// p[0] = 0, p[j+1] = num of nonzeros in X(:, 1:j): size = n + 1
 	double	*data;	// nonzero matrix elements: size = nz
 }
 </code></pre>This object supports real symmetric / general(unsymmetric) sparse, and real general dense matrix.
