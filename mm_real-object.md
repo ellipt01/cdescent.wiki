@@ -3,7 +3,7 @@
 [MatrixMarket](http://math.nist.gov/MatrixMarket/) format.<br>
 This object has the following members:
 
-** src/mmreal.h **
+** include/mmreal.h **
 <pre><code>typedef struct s_mm_real mm_real;
 
 struct s_mm_real {
