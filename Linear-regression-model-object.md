@@ -8,7 +8,7 @@ where
 
 This model is stored in <code>linregmodel</code> object.
 
-src/linregmodel.c
+** src/linregmodel.h **
 <pre><code>typedef struct s_linregmodel	linregmodel;
 
 struct s_linregmodel {
@@ -40,10 +40,12 @@ To create new <code>linregmodel</code> object, use following function:
 linregmodel_new (mm_dense *y, mm_real *x, const double lambda2, mm_real *d,
                  bool has_copy, bool do_ycentering, bool do_xcentering, bool do_xnormalizing);
 </code></pre>
-where *x is real symmetric / general, dense / sparse matrix of predictors,
-*y is real general dense vector (n = 1) of observed data.
- 
-if do_ycentering = true, y is replaced to y - mean(y),<br>
-   do_xcentering = true, x(:, j) (column vector of x) is replaced to x(:, j) - mean( x(:, j) ),<br>
-   do_xnormalizing = true, x(:, j) is normalized x(:, j) /= norm( x(:, j) ).<br>
-When x is sparse and do_xcentering = true, x is replaced to dense matrix.
+where *x and *d are real symmetric / general, dense / sparse matrix of predictors and general penalty of regralization,<br>
+and *y is real general dense vector (n = 1) of observed data.
+
+if `has_copy` = true, `linregmodel` has own copy of *x, *y and *d.
+
+if `do_ycentering` = true, y is replaced to y - mean(y),<br>
+   `do_xcentering` = true, x(:, j) (column vector of x) is replaced to x(:, j) - mean( x(:, j) ),<br>
+   `do_xnormalizing` = true, x(:, j) is normalized x(:, j) /= norm( x(:, j) ),<br>
+so, x is sparse and `do_xcentering` = true, x is replaced to dense matrix.
