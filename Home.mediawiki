@@ -1,4 +1,4 @@
-Algorism.
+<math>\huge{\text{1. Algorism of cyclic coordinate descent method}}</math>
 
 Consider the following Lasso problem:
 
@@ -45,7 +45,7 @@ where
 and <math>{\bf D}=({\bf d}_1^T,\cdots,{\bf d}_n^T)</math> is an arbitrary linear operator.
 When <math>{\bf D}={\bf 0}</math>, eq.(2) becomes lasso, and when <math>{\bf D}={\bf E}</math>, elastic net problem.
 
-The solution of eq.(2) is minimize the following cost function:
+The solution of eq.(2) minimizes the following cost function:
 
 eq.(3):
 
@@ -120,10 +120,12 @@ eq.(5):
 
 Now introduce the following notations:
 
-<math>{\bf c}={\bf X}^T{\bf y}(={\bf Z}^T{\bf b})</math>,
-<math>{\bf \mu}={\bf X}{\bf \beta}</math>
-and
-<math>{\bf \nu}={\bf D}{\bf \beta}</math>,
+<math>
+{\bf c}={\bf X}^T{\bf y}(={\bf Z}^T{\bf b})\tex{,   }
+{\bf \mu}={\bf X}{\bf \beta}
+\text{  and  }
+{\bf \nu}={\bf D}{\bf \beta}
+</math>,
 
 where <math>{\bf c}</math> is the constant vector of correlation between
 <math>{\bf y}</math> and <math>{\bf X}</math>,
@@ -148,14 +150,14 @@ eq.(6):
 <math>
 \eta_j=S\left(
 \frac{
-c_j-{\bf x}_j^T{\bf \mu}^{old}-\lambda_2{\bf x}_j{\bf \nu}^{old}
+c_j-{\bf x}_j^T{\bf \mu}^{old}-\lambda_2{\bf x}_j^T{\bf \nu}^{old}
 }{
-\zeta^2
+\zeta_j^2
 },\quad
 \frac{
 \lambda_1
 }{
-\zeta^2
+\zeta_j^2
 }-\beta_j^{old}
 \right)
 </math>
