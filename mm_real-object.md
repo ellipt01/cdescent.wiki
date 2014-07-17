@@ -2,6 +2,8 @@
 <code>mm_real</code> object is the implementation of dense / sparse matrix which is compatible with the
 [MatrixMarket](http://math.nist.gov/MatrixMarket/) format.<br>
 This object has the following members:
+
+** src/mmreal.h **
 <pre><code>typedef struct s_mm_real mm_real;
 
 struct s_mm_real {
@@ -51,7 +53,7 @@ i = NULL, p = NULL
 data = {1., 0., 0., 0., 2., 3., 0., 0., 4.}
 </code></pre>
 ### Create new mm_real object
-To create new mm_real object, use the following function:
+To create new <code>mm_real</code> object, use the following function:
 <pre><code>mm_real *mm_real_new (MMRealFormat format, bool symmetric, const int m, const int n, const int nz);
 </code></pre>
 where<pre><code>typedef enum {
