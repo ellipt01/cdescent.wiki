@@ -212,6 +212,6 @@ where
 
 <math>\bar{{\bf y}}=\frac{1}{M}\sum_{i=1}^m y_i</math>,
 
-<math>(\bar{{\bf X}})_j=\frac{1}{M}\sum_{i=1}^M Z(i,j)</math>
+<math>(\bar{{\bf X}})_j=\frac{1}{M}\sum_{i=1}^M Z_{ij}</math>
 
 and <math>M = \text{dim}({\bf b})</math>, <math>m = \text{dim}({\bf y})</math>.
