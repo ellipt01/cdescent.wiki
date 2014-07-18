@@ -1,4 +1,4 @@
-<math>\huge{\text{1. Algorism of cyclic coordinate descent method}}</math>
+<math>\large{\text{1.1. Algorism of cyclic coordinate descent method}}</math>
 
 Consider the following Lasso problem:
 
@@ -156,13 +156,13 @@ eq.(6):
 c_j-{\bf x}_j^T{\bf \mu}^{old}-\lambda_2{\bf d}_j^T{\bf \nu}^{old}
 }{
 \zeta_j^2
-},\quad
+}+\beta_j^{old},\quad
 \frac{
 \lambda_1
 }{
 \zeta_j^2
-}-\beta_j^{old}
-\right)
+}
+\right)-\beta_j^{old}
 </math>
 
 After <math>{\bf \beta}</math> is updated by eq. (6),
@@ -180,3 +180,38 @@ eq.(7):
 
 Cyclic coordinate descent algorithm of L1 regularized problem applies eqs. (6) and (7) for all
 index <math>j=(1,2,\cdots,n)</math> and repeat this cycle until converged. 
+
+<math>\large{\text{1.2. Intercept}}</math>
+
+if <math>{\bf y}</math> or <math>{\bf X}</math> are not centered, we have to consider the intercept and eq.(2) have to be modified as follows:
+
+eq.(8):
+
+<math>
+{\bf \beta}=\text{argmin}\quad ({\bf b}-{\bf Z}{\bf \beta}-b_0{\bf 1}),
+</math>
+
+where <math>b_0</math> is the intercept and <math>{\bf 1}=(1,\cdots,1)</math>.
+So, cost function of eq.(3) becomes
+
+eq.(9):
+
+<math>
+L({\bf \beta};\lambda_1, \lambda_2)=\frac{1}{2}|| {\bf b}-{\bf Z}{\bf \beta}-b_0{\bf 1}||\,^2+\lambda_1\sum_j|\beta_j|
+</math>
+
+Using the gradient of eq.(9) with respect to <math>b_0</math>, <math>b_0</math> is updated as following way
+
+eq.(10):
+
+<math>
+b_0=\bar{{\bf y}}-\bar{{\bf X}}{\bf \beta}
+</math>
+
+where 
+
+<math>\bar{{\bf y}}=\frac{1}{M}\sum_{i=1}^m y_i</math>,
+
+<math>(\bar{{\bf X}})_j=\frac{1}{M}\sum_{i=1}^M Z(i,j)</math>
+
+and <math>M = \text{dim}({\bf b})</math>, <math>m = \text{dim}({\bf y})</math>.
