@@ -188,19 +188,28 @@ If <math>{\bf y}</math> or <math>{\bf X}</math> are not centered, we have to con
 eq.(8):
 
 <math>
-{\bf \beta}=\text{argmin}\quad ({\bf y}-{\bf X}{\bf \beta}-b_0{\bf 1}),
+{\bf \beta}=\text{argmin}\quad ({\bf y}-{\bf X}{\bf \beta}-b_0{\bf 1}_m),
 </math>
 
-where <math>b_0</math> is the intercept and <math>{\bf 1}=(1,\cdots,1)</math>.
+where <math>b_0</math> is the intercept and <math>{\bf 1}_m=(1,\cdots,1), \text{dim}({\bf 1}_m)=\tex{dim}({\bf y})=m</math>.
 So, cost function of eq.(3) becomes
 
 eq.(9):
 
 <math>
-L({\bf \beta};\lambda_1, \lambda_2)=\frac{1}{2}|| {\bf b}-{\bf Z}{\bf \beta}-b_0{\bf 1}||\,^2+\lambda_1\sum_j|\beta_j|
+L({\bf \beta}, b_0;\lambda_1, \lambda_2)=\frac{1}{2}|| {\bf b}-{\bf Z}{\bf \beta}-b_0{\bf e}||\,^2+\lambda_1\sum_j|\beta_j|
 </math>
 
-Using the gradient of eq.(9) with respect to <math>b_0</math>, <math>b_0</math> is updated as following way
+where
+
+<math>
+{\bf e}=\begin{pmatrix}
+{\bf 1}_m\\
+{\bf 0}
+\end{pmatrix}
+</math>
+
+From the gradient of eq.(9) with respect to <math>b_0</math>, we can see <math>b_0</math> is updated as following way
 
 eq.(10):
 
@@ -210,8 +219,7 @@ b_0=\bar{y}-\bar{{\bf X}}{\bf \beta}
 
 where 
 
-<math>\bar{y}=\frac{1}{M}\sum_{i=1}^m y_i</math>,
+<math>\bar{y}=\frac{1}{m}\sum_{i=1}^m y_i</math>,
 
-<math>(\bar{{\bf X}})_j=\frac{1}{M}\sum_{i=1}^M Z_{ij}</math>
+<math>(\bar{{\bf X}})_j=\frac{1}{m}\sum_{i=1}^m X_{ij}</math>
 
-and <math>M = \text{dim}({\bf b})</math>, <math>m = \text{dim}({\bf y})</math>.
