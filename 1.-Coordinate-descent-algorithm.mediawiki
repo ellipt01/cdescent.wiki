@@ -205,12 +205,12 @@ Using the gradient of eq.(9) with respect to <math>b_0</math>, <math>b_0</math> 
 eq.(10):
 
 <math>
-b_0=\bar{{\bf y}}-\bar{{\bf X}}{\bf \beta}
+b_0=\bar{y}-\bar{{\bf X}}{\bf \beta}
 </math>
 
 where 
 
-<math>\bar{{\bf y}}=\frac{1}{M}\sum_{i=1}^m y_i</math>,
+<math>\bar{y}=\frac{1}{M}\sum_{i=1}^m y_i</math>,
 
 <math>(\bar{{\bf X}})_j=\frac{1}{M}\sum_{i=1}^M Z_{ij}</math>
 
