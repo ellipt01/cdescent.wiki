@@ -107,17 +107,17 @@ So, the regression coefficient <math>{\bf \beta}^{old}</math> is updated by foll
 eq.(5):
 
 <math>
-\beta_j^{new}=\beta_j^{old}+S\left(
+\beta_j^{new}=S\left(
 \frac{
 {\bf z}_j^T({\bf b}-{\bf Z}{\bf \beta}^{old})
 }{
 \zeta_j^2
-},\quad
+}+\beta_j^{old},\quad
 \frac{
 \lambda_1
 }{
 \zeta_j^2
-}-\beta_j^{old}
+}
 \right)
 </math>
 
@@ -221,5 +221,26 @@ where
 
 <math>\bar{y}=\frac{1}{m}\sum_{i=1}^m y_i</math>,
 
-<math>(\bar{{\bf X}})_j=\frac{1}{m}\sum_{i=1}^m X_{ij}</math>
+<math>(\bar{{\bf X}})_j=\frac{1}{m}\sum_{i=1}^m X_{ij},</math>
 
+and <math>\eta_j</math> of eq.(6) is also modified as:
+
+<math>
+\eta_j=S\left(
+\frac{
+c_j-{\bf x}_j^T{\bf \mu}^{old}-\lambda_2{\bf d}_j^T{\bf \nu}^{old}-\bar{{\bf x}_j}b_0
+}{
+\zeta_j^2
+}+\beta_j^{old},\quad
+\frac{
+\lambda_1
+}{
+\zeta_j^2
+}
+\right)-\beta_j^{old},
+</math>
+<math>
+\bar{{\bf x}_j}=\frac{1}{m}\sum_{i=1}^m X_{ij}.
+</math>
+
+Trivially, if <math>{\bf X}</math> is centerd, intercept has no contribution to <math>\eta_j</math>.
