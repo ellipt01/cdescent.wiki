@@ -183,12 +183,12 @@ index <math>j=(1,2,\cdots,n)</math> and repeat this cycle until converged.
 
 <math>\large{\text{1.2. Intercept}}</math>
 
-if <math>{\bf y}</math> or <math>{\bf X}</math> are not centered, we have to consider the intercept and eq.(2) have to be modified as follows:
+If <math>{\bf y}</math> or <math>{\bf X}</math> are not centered, we have to consider the intercept and eq.(1) have to be modified as follows:
 
 eq.(8):
 
 <math>
-{\bf \beta}=\text{argmin}\quad ({\bf b}-{\bf Z}{\bf \beta}-b_0{\bf 1}),
+{\bf \beta}=\text{argmin}\quad ({\bf y}-{\bf X}{\bf \beta}-b_0{\bf 1}),
 </math>
 
 where <math>b_0</math> is the intercept and <math>{\bf 1}=(1,\cdots,1)</math>.
