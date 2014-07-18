@@ -239,6 +239,9 @@ c_j-{\bf x}_j^T{\bf \mu}^{old}-\lambda_2{\bf d}_j^T{\bf \nu}^{old}-\bar{{\bf x}_
 }
 \right)-\beta_j^{old},
 </math>
+
+where
+
 <math>
 \bar{{\bf x}_j}=(\bar{{\bf X}})_j.
 </math>
