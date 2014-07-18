@@ -171,11 +171,11 @@ After <math>{\bf \beta}</math> is updated by eq. (6),
 eq.(7):
 
 <math>
-{\bf \mu}^{new}={\bf \mu}^{old}+{\bf x}_j^T\eta_j,
+{\bf \mu}^{new}={\bf \mu}^{old}+{\bf x}_j\eta_j,
 </math>
 
 <math>
-{\bf \nu}^{new}={\bf \nu}^{old}+{\bf d}_j^T\eta_j
+{\bf \nu}^{new}={\bf \nu}^{old}+{\bf d}_j\eta_j
 </math>
 
 Cyclic coordinate descent algorithm of L1 regularized problem applies eqs. (6) and (7) for all
