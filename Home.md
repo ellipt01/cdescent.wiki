@@ -1,4 +1,4 @@
-C implementation of coordinate descent algorithm for L1 penalized probrem
+C implementation of coordinate descent algorithm for L1 penalized regression.
 
 ### contents
 
