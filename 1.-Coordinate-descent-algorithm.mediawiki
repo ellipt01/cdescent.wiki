@@ -1,4 +1,4 @@
-<math>\large{\text{1.1. Algorism of cyclic coordinate descent algorithm}}</math>
+<math>\large{\text{1.1. Cyclic coordinate descent algorithm}}</math>
 
 Consider the following Lasso problem:
 
