@@ -243,7 +243,7 @@ c_j-{\bf x}_j^T{\bf \mu}^{old}-\lambda_2{\bf d}_j^T{\bf \nu}^{old}-\bar{{\bf x}_
 where
 
 <math>
-\bar{{\bf x}_j}=(\bar{{\bf X}})_j.
+\bar{{\bf x}_j}=m(\bar{{\bf X}})_j.
 </math>
 
 Trivially, if <math>{\bf X}</math> is centerd, <math>b_0=\bar{y}</math> has no contribution to <math>\eta_j</math>.
