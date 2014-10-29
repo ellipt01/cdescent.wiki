@@ -102,7 +102,7 @@ z+\gamma & \text{if } z< 0 \text{ and } \gamma < |z|\\
 \end{cases}
 </math>
 
-So, the regression coefficient <math>{\bf \beta}^{old}</math> is updated by following:
+So, the regression coefficient <math>{\bf \beta}^{old}</math> is updated by the following:
 
 eq.(5):
 
@@ -246,4 +246,4 @@ where
 \bar{{\bf x}_j}=(\bar{{\bf X}})_j.
 </math>
 
-Trivially, if <math>{\bf X}</math> is centerd, intercept has no contribution to <math>\eta_j</math>.
+Trivially, if <math>{\bf X}</math> is centerd, <math>b_0=\bar{y}</math> has no contribution to <math>\eta_j</math>.
