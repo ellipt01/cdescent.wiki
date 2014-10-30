@@ -221,14 +221,21 @@ where
 
 <math>\bar{y}=\frac{1}{m}\sum_{i=1}^m y_i</math>,
 
-<math>(\bar{{\bf X}})_j=\frac{1}{m}\sum_{i=1}^m X_{ij},</math>
+<math>(\bar{{\bf X}})_j=\frac{1}{m}\sum_{i=1}^m X_{ij}</math>.
+
+The gradient of eq. (9) with respect to <math>\beta_j</math> becomes
+
+<math>
+{\bf z}_j^T({\bf b}-{\bf Z}{\bf \beta}-b_0{\bf e})+\lambda_1\text{sign}(\beta_j)
+=c_j-{\bf x}_j^T{\bf \mu}-\lambda_2{\bf d}_j^T{\bf \nu}-{\bf x}_j^T{\bf 1}_m b_0+\lambda_1\text{sign}(\beta_j)
+</math>
 
 and <math>\eta_j</math> of eq.(6) is also modified as:
 
 <math>
 \eta_j=S\left(
 \frac{
-c_j-{\bf x}_j^T{\bf \mu}^{old}-\lambda_2{\bf d}_j^T{\bf \nu}^{old}-\bar{{\bf x}_j}b_0
+c_j-{\bf x}_j^T{\bf \mu}^{old}-\lambda_2{\bf d}_j^T{\bf \nu}^{old}-m\bar{x_j}b_0
 }{
 \zeta_j^2
 }+\beta_j^{old},\quad
@@ -243,7 +250,7 @@ c_j-{\bf x}_j^T{\bf \mu}^{old}-\lambda_2{\bf d}_j^T{\bf \nu}^{old}-\bar{{\bf x}_
 where
 
 <math>
-\bar{{\bf x}_j}=m(\bar{{\bf X}})_j.
+m\bar{x_j}={\bf x}_j^T{\bf 1}_m=\sum_{i=1}^m X_{ij}.
 </math>
 
 Trivially, if <math>{\bf X}</math> is centerd, <math>b_0=\bar{y}</math> has no contribution to <math>\eta_j</math>.
