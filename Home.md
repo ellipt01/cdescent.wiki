@@ -12,8 +12,8 @@ C implementation of coordinate descent algorithm for L1 penalized linear regress
 
 [5. Regression](https://github.com/ellipt01/cdescent/wiki/5.-Regression)
 
-[6. Pathwise cyclic coordinate descent](https://github.com/ellipt01/cdescent/wiki/6.-Pathwise-cyclic-coordinate-descent)
+[6. Extended Bayesian Infomation Criterion](https://github.com/ellipt01/cdescent/wiki/6.-Extended-Bayesian-Infomation-Criterion)
 
-[7. Extended Bayesian Infomation Criterion](https://github.com/ellipt01/cdescent/wiki/7.-Extended-Bayesian-Infomation-Criterion)
+[7. Pathwise cyclic coordinate descent](https://github.com/ellipt01/cdescent/wiki/7.-Pathwise-cyclic-coordinate-descent)
 
 
